@@ -231,21 +231,27 @@ export default {
     }
     .w-button:not(:first-child) {margin-left: -1px;}
     .w-button:hover, .w-button:focus-visible,
-    .w-button.w-buttons__btn--active {z-index: 1;}
+    .w-buttons__btn--active {z-index: 1;}
 
-    .w-button:first-child {border-radius: var(--w-border-radius) 2px 2px var(--w-border-radius);}
-    .w-button:last-child {border-radius: 2px var(--w-border-radius) var(--w-border-radius) 2px;}
+    .w-button:first-child {border-radius: var(--w-border-radius) 0 0 var(--w-border-radius);}
+    .w-button:last-child {border-radius: 0 var(--w-border-radius) var(--w-border-radius) 0;}
 
     // Single button in the group gets full radius.
     .w-button:only-child {border-radius: var(--w-border-radius);}
 
+    // Inner 2px only on the active button, so inactive segments stay square where they meet.
+    .w-buttons__btn--active {border-radius: 2px;}
+    .w-buttons__btn--active:first-child {border-radius: var(--w-border-radius) 2px 2px var(--w-border-radius);}
+    .w-buttons__btn--active:last-child {border-radius: 2px var(--w-border-radius) var(--w-border-radius) 2px;}
+    .w-buttons__btn--active:only-child {border-radius: var(--w-border-radius);}
+
     &.w-buttons--round {
       .w-button:first-child {
-        border-radius: 99em 2px 2px 99em;
+        border-radius: 99em 0 0 99em;
         padding-left: calc(var(--w-base-increment) * 3);
       }
       .w-button:last-child {
-        border-radius: 2px 99em 99em 2px;
+        border-radius: 0 99em 99em 0;
         padding-right: calc(var(--w-base-increment) * 3);
       }
       .w-button:only-child {
@@ -253,6 +259,9 @@ export default {
         padding-left: calc(var(--w-base-increment) * 3);
         padding-right: calc(var(--w-base-increment) * 3);
       }
+      .w-buttons__btn--active:first-child {border-radius: 99em 2px 2px 99em;}
+      .w-buttons__btn--active:last-child {border-radius: 2px 99em 99em 2px;}
+      .w-buttons__btn--active:only-child {border-radius: 99em;}
     }
     &.w-buttons--tile .w-button {border-radius: 0;}
     &.w-buttons--shadow {box-shadow: var(--w-box-shadow);}
