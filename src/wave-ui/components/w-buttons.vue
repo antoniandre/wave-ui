@@ -229,23 +229,23 @@ export default {
       border-radius: 0;
       box-shadow: none;
     }
-    .w-button:not(:first-child) { margin-left: -1px; }
+    .w-button:not(:first-child) {margin-left: -1px;}
     .w-button:hover, .w-button:focus-visible,
-    .w-button.w-buttons__btn--active { z-index: 1; }
+    .w-button.w-buttons__btn--active {z-index: 1;}
 
-    .w-button:first-child { border-radius: var(--w-border-radius) 0 0 var(--w-border-radius); }
-    .w-button:last-child { border-radius: 0 var(--w-border-radius) var(--w-border-radius) 0; }
+    .w-button:first-child {border-radius: var(--w-border-radius) 2px 2px var(--w-border-radius);}
+    .w-button:last-child {border-radius: 2px var(--w-border-radius) var(--w-border-radius) 2px;}
 
     // Single button in the group gets full radius.
-    .w-button:only-child { border-radius: var(--w-border-radius); }
+    .w-button:only-child {border-radius: var(--w-border-radius);}
 
     &.w-buttons--round {
       .w-button:first-child {
-        border-radius: 99em 0 0 99em;
+        border-radius: 99em 2px 2px 99em;
         padding-left: calc(var(--w-base-increment) * 3);
       }
       .w-button:last-child {
-        border-radius: 0 99em 99em 0;
+        border-radius: 2px 99em 99em 2px;
         padding-right: calc(var(--w-base-increment) * 3);
       }
       .w-button:only-child {
@@ -254,8 +254,8 @@ export default {
         padding-right: calc(var(--w-base-increment) * 3);
       }
     }
-    &.w-buttons--tile .w-button { border-radius: 0; }
-    &.w-buttons--shadow { box-shadow: var(--w-box-shadow); }
+    &.w-buttons--tile .w-button {border-radius: 0;}
+    &.w-buttons--shadow {box-shadow: var(--w-box-shadow);}
   }
 
   // --- Gap mode ---
